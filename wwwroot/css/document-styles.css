@@ -1,0 +1,542 @@
+/* Arabic Document Styles - Exact Paper Structure */
+body {
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+
+/* Document content uses Al Bayan font */
+.document-container {
+    font-family: 'Al Bayan', 'Arial', 'Tahoma', sans-serif;
+}
+
+/* Override Tailwind for document form inputs */
+.document-container input,
+.document-container select,
+.document-container span {
+    font-family: 'Al Bayan', 'Arial', 'Tahoma', sans-serif !important;
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+.document-container {
+    /* A4 width: 210mm, height: 297mm. Using px for screen approximation (96dpi ≈ 793x1122) */
+    width: 793px;
+    min-height: 1122px;
+    margin: 0 auto;
+    padding: 28px 36px; /* margins similar to paper */
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Header Section - Exact match to paper */
+.document-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.bismillah {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #2c5aa0;
+}
+
+.republic {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.state {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.government {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.financial-affairs {
+    color: #2c5aa0;
+    padding: 12px 24px;
+    font-size: 22px;
+    font-weight: 700;
+    display: block;
+    margin: 20px 0;
+    border: 2px solid #2c5aa0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    box-shadow: 0 2px 8px rgba(44, 90, 160, 0.1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.financial-affairs::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2c5aa0 0%, #3b82f6 50%, #2c5aa0 100%);
+}
+
+/* Date and Recipient Section */
+.date-recipient-section {
+    margin-bottom: 15px;
+}
+
+.date-section {
+    margin-bottom: 8px;
+}
+
+.date-label {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.date-input {
+    border: none;
+    border-bottom: 1px dotted #333;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 700;
+    width: 140px;
+    margin-right: 8px;
+}
+
+.recipient-section {
+    margin-bottom: 10px;
+}
+
+.recipient-label {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.recipient-dropdown {
+    border: none;
+    border-bottom: 1px dotted #333;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 700;
+    width: 50%;
+    margin-right: 8px;
+}
+
+.amount-words {
+    width: 50% !important;
+}
+
+/* Salutation Section */
+.salutation-section {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.salutation {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2c5aa0;
+}
+
+/* Approval Number Section */
+.approval-number-section {
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.approval-text {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.approval-number-input {
+    border: none;
+    border-bottom: 1px dotted #333;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 700;
+    width: 100px;
+    margin: 0 8px;
+}
+
+/* Subject Section */
+.subject-section {
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.subject-label {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.subject-input {
+    border: none;
+    border-bottom: 1px dotted #333;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 700;
+    width: 350px;
+    margin-right: 8px;
+}
+
+/* Document Content - Exact structure from paper */
+.document-content {
+    margin: 20px 0;
+    line-height: 1.8;
+    font-weight: 700;
+}
+
+.content-line {
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.content-text {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0 5px;
+}
+
+.content-input {
+    border: none;
+    border-bottom: 1px dotted #333;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 700;
+    width: 140px;
+    margin: 0 5px;
+    min-width: 100px;
+}
+
+.thank-you-section {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.thank-you {
+    font-size: 18px;
+    font-weight: 700;
+    font-style: italic;
+    color: #666;
+}
+
+/* Signature Section */
+.signature-section {
+    display: flex;
+    justify-content: space-between;
+    margin: 35px 0 25px 0;
+}
+
+.signature-left, .signature-right {
+    text-align: center;
+    width: 45%;
+}
+
+.signature-line {
+    border-bottom: 1px solid #333;
+    width: 180px;
+    height: 35px;
+    margin: 0 auto 10px;
+}
+
+.signature-label {
+    font-weight: 700;
+    font-size: 18px;
+}
+
+/* Center text inside signature dropdowns (gaps 14 and 15) */
+.signature-section select {
+    text-align: center;
+    text-align-last: center;
+}
+
+.signature-section select option {
+    text-align: center;
+}
+
+/* Print Styles - Exact Paper Structure */
+@media print {
+    * {
+        visibility: hidden;
+    }
+    
+    .document-container, .document-container * {
+        visibility: visible;
+    }
+    
+    .document-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 20mm 15mm;
+        border: none;
+        box-shadow: none;
+        background: white;
+    }
+    
+    body {
+        font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+        direction: rtl;
+        text-align: right;
+        background: white !important;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .document-container {
+        font-family: 'Al Bayan', 'Arial', 'Tahoma', sans-serif !important;
+    }
+    
+    .document-container * {
+        font-family: 'Al Bayan', 'Arial', 'Tahoma', sans-serif !important;
+    }
+    
+    /* Force exact A4 size on print */
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+    
+    /* Header Section */
+    .document-header {
+        margin-bottom: 20px;
+    }
+    
+    .bismillah {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+    
+    .republic {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    
+    .state, .government {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+    
+    .financial-affairs {
+        font-size: 18px;
+        font-weight: 700;
+        padding: 12px 24px;
+        margin: 20px 0;
+        border: 2px solid #2c5aa0;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        box-shadow: 0 2px 8px rgba(44, 90, 160, 0.1);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        display: block;
+    }
+    
+    .financial-affairs::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #2c5aa0 0%, #3b82f6 50%, #2c5aa0 100%);
+    }
+    
+    /* Date and Recipient */
+    .date-recipient-section {
+        margin-bottom: 12px;
+    }
+    
+    .date-input, .recipient-dropdown {
+        border-bottom: 1px dotted #333 !important;
+        background: transparent !important;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    /* Salutation */
+    .salutation-section {
+        margin: 15px 0;
+    }
+    
+    .salutation {
+        font-size: 18px;
+        font-weight: 700;
+    }
+    
+    /* Approval Number */
+    .approval-number-input {
+        border-bottom: 1px dotted #333 !important;
+        background: transparent !important;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    .approval-text {
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    /* Subject */
+    .subject-input {
+        border-bottom: 1px dotted #333 !important;
+        background: transparent !important;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    .subject-label {
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    /* Content */
+    .document-content {
+        margin: 18px 0;
+        line-height: 1.7;
+    }
+    
+    .content-input {
+        border-bottom: 1px dotted #333 !important;
+        background: transparent !important;
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    .content-text {
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    .thank-you-section {
+        margin: 15px 0;
+    }
+    
+    .thank-you {
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    /* Signature */
+    .signature-section {
+        margin: 25px 0 20px 0;
+    }
+    
+    .signature-line {
+        width: 150px;
+        height: 30px;
+        margin: 0 auto 8px;
+    }
+    
+    .signature-label {
+        font-size: 16px;
+        font-weight: 700;
+    }
+    
+    /* Show all inputs in print */
+    .date-input, .recipient-dropdown, .approval-number-input, 
+    .subject-input, .content-input {
+        display: inline-block !important;
+        border: none !important;
+        border-bottom: 1px dotted #333 !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 5px !important;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    /* For signature dropdowns (gaps 14 and 15), hide dotted underline in print */
+    .signature-section select.content-input {
+        border: none !important;
+        border-bottom: none !important;
+        background: transparent !important;
+    }
+    
+    /* Hide dropdown arrows in print */
+    select, .recipient-dropdown, .content-input[type="select"] {
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        appearance: none !important;
+        background-image: none !important;
+    }
+    
+    /* Remove any pseudo-elements that might show arrows */
+    select::-ms-expand, .recipient-dropdown::-ms-expand {
+        display: none !important;
+    }
+}
+
+/* UI Elements use modern Arabic font */
+nav, button, .btn, .card, .table, .modal, .alert, 
+input:not(.document-container input), 
+select:not(.document-container select),
+label:not(.document-container label) {
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif !important;
+}
+
+/* Form styling */
+.form-control, .form-select {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+.form-label {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+/* Table styling for saved documents */
+.table th, .table td {
+    text-align: right;
+    direction: rtl;
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+/* Navigation styling */
+.navbar-brand, .nav-link {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+/* Button styling */
+.btn {
+    direction: rtl;
+    text-align: center;
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+/* Alert styling */
+.alert {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}
+
+/* Modal styling */
+.modal-title, .modal-body, .modal-footer {
+    direction: rtl;
+    text-align: right;
+    font-family: 'Noto Sans Arabic', 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+}

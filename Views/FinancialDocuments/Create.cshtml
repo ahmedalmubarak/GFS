@@ -1,0 +1,104 @@
+@model FinancialDocumentForm.Models.FinancialDocument
+@{
+    ViewData["Title"] = "إنشاء مستند جديد";
+}
+
+<div class="container py-4 bg-light">
+    <div class="bg-white rounded-3 shadow overflow-hidden">
+        <div class="px-4 py-3" style="background-image: linear-gradient(90deg,#2563eb,#4f46e5);">
+            <div class="d-flex align-items-center justify-content-between">
+                <h1 class="h4 fw-bold text-white m-0">@ViewData["Title"]</h1>
+                <div class="d-flex gap-2">
+                    <button type="button" onclick="document.getElementById('financialForm').submit();" class="btn btn-success d-inline-flex align-items-center">حفظ</button>
+                    <button type="button" onclick="window.print();" class="btn btn-outline-light d-inline-flex align-items-center">طباعة</button>
+                    <a href="@Url.Action("Index")" class="btn btn-light d-inline-flex align-items-center">المستندات المحفوظة</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 p-md-5">
+            <form id="financialForm" asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                    @await Html.PartialAsync("_DocumentCore", Model)
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toArabicWords(number) {
+            if (number === 0) return 'صفر';
+            if (number >= 1000000000) {
+                const billions = Math.floor(number / 1000000000);
+                const remainder = number % 1000000000;
+                let result;
+                if (billions === 1) result = 'مليار';
+                else if (billions === 2) result = 'ملياران';
+                else if (billions >= 3 && billions <= 10) result = toArabicWords(billions) + ' مليارات';
+                else result = toArabicWords(billions) + ' مليار';
+                if (remainder > 0) result += ' و ' + toArabicWords(remainder);
+                return result;
+            }
+            if (number === 10000000) return 'عشرة ملايين';
+            const ones = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+            const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+            const teens = ['أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+            function getUnder100(n) {
+                if (n < 10) return ones[n];
+                if (n === 10) return 'عشرة';
+                if (n > 10 && n < 20) return teens[n - 11];
+                const unit = n % 10;
+                const ten = Math.floor(n / 10);
+                return (unit ? ones[unit] + ' و' : '') + tens[ten];
+            }
+            function getUnder1000(n) {
+                const hundred = Math.floor(n / 100);
+                const rest = n % 100;
+                let result = '';
+                if (hundred) {
+                    if (hundred === 1) result += 'مائة';
+                    else if (hundred === 2) result += 'مائتان';
+                    else result += ones[hundred] + ' مائة';
+                }
+                if (rest) {
+                    if (result) result += ' و';
+                    result += getUnder100(rest);
+                }
+                return result;
+            }
+            let parts = [];
+            let n = number;
+            const groups = [
+                { value: 1000000, singular: 'مليون', dual: 'مليونان', plural: 'ملايين' },
+                { value: 1000, singular: 'ألف', dual: 'ألفان', plural: 'آلاف' },
+                { value: 1, singular: '', dual: '', plural: '' }
+            ];
+            for (let i = 0; i < groups.length; i++) {
+                const groupValue = groups[i].value;
+                const groupCount = Math.floor(n / groupValue);
+                n %= groupValue;
+                if (groupCount === 0) continue;
+                let text = '';
+                if (groupCount === 1) text = groups[i].singular;
+                else if (groupCount === 2) text = groups[i].dual;
+                else if (groupCount >= 3 && groupCount <= 10) text = getUnder1000(groupCount) + (groups[i].plural ? ' ' + groups[i].plural : '');
+                else text = getUnder1000(groupCount) + (groups[i].singular ? ' ' + groups[i].singular : '');
+                parts.push(text);
+            }
+            return parts.join(' و ').trim();
+        }
+        (function wireAmountToWords(){
+            const amountInput = document.querySelector('input[name="Amount"]');
+            const wordsInput = document.querySelector('input[name="SecondAmount"]');
+            if (!amountInput || !wordsInput) return;
+            amountInput.addEventListener('input', function(){
+                const v = parseInt(this.value,10);
+                if (isNaN(v) || v < 0 || v > 1000000000) return;
+                wordsInput.value = toArabicWords(v) || '';
+            });
+        })();
+    </script>
+}
+
+

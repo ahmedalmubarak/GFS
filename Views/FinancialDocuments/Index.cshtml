@@ -1,0 +1,154 @@
+@model IEnumerable<FinancialDocumentForm.Models.FinancialDocument>
+@{
+    ViewData["Title"] = "المستندات المحفوظة";
+    var search = (string?)ViewData["Search"] ?? string.Empty;
+    var sortBy = (string?)ViewData["SortBy"] ?? "date_desc";
+}
+
+<div class="container py-4">
+    <div class="bg-white rounded-3 shadow overflow-hidden">
+        <div class="px-4 py-3" style="background-image: linear-gradient(90deg,#2563eb,#4f46e5);">
+            <div class="d-flex align-items-center justify-content-between">
+                <h1 class="h4 fw-bold text-white m-0">@ViewData["Title"]</h1>
+                <div class="d-flex gap-2">
+                    <a href="/FinancialForm" class="btn btn-success d-inline-flex align-items-center">
+                        <svg class="me-2" style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                        </svg>
+                        مستند جديد
+                    </a>
+                    <button type="button" onclick="exportToCSV()" class="btn btn-outline-light d-inline-flex align-items-center">
+                        <svg class="me-2" style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        تصدير CSV
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-light px-4 py-3 border-bottom">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-6">
+                    <form method="get" class="d-flex align-items-center">
+                        <input class="form-control" type="search" name="search" placeholder="البحث في المستندات..." value="@search">
+                        <button class="btn btn-outline-primary border-2 rounded-pill" type="submit" style="margin-inline-start:10px;">بحث</button>
+                    </form>
+                </div>
+                <div class="col-md-6 d-flex gap-2 justify-content-md-end">
+                    <select class="form-select w-auto" onchange="onSortChange(this.value)">
+                        <option value="date_desc" selected="@(sortBy=="date_desc")">الأحدث أولاً</option>
+                        <option value="date_asc" selected="@(sortBy=="date_asc")">الأقدم أولاً</option>
+                        <option value="approval_desc" selected="@(sortBy=="approval_desc")">رقم التصديق (تنازلي)</option>
+                        <option value="approval_asc" selected="@(sortBy=="approval_asc")">رقم التصديق (تصاعدي)</option>
+                        <option value="amount_desc" selected="@(sortBy=="amount_desc")">المبلغ (تنازلي)</option>
+                        <option value="amount_asc" selected="@(sortBy=="amount_asc")">المبلغ (تصاعدي)</option>
+                        <option value="subject" selected="@(sortBy=="subject")">حسب الموضوع</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success d-flex justify-content-between align-items-center" role="alert">
+                    <span>@TempData["SuccessMessage"]</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+                    <span>@TempData["ErrorMessage"]</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            @if (Model.Any())
+            {
+                <form id="deleteForm" method="post" asp-action="Delete" class="d-none">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" id="deleteId" />
+                </form>
+
+                <div class="table-responsive">
+                    <table class="table align-middle" id="documentsTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="text-end">رقم التصديق</th>
+                                <th class="text-end">الموضوع</th>
+                                <th class="text-end">المبلغ</th>
+                                <th class="text-end">تاريخ الإنشاء</th>
+                                <th class="text-end">آخر تحديث</th>
+                                <th class="text-end">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var document in Model)
+                        {
+                            <tr>
+                                <td class="text-end fw-semibold">@document.FinancialApprovalNumber</td>
+                                <td class="text-end">@document.Subject</td>
+                                <td class="text-end">@document.Amount جنيه</td>
+                                <td class="text-end text-muted">@document.CreatedDate.ToString("yyyy/MM/dd")</td>
+                                <td class="text-end text-muted">@(document.UpdatedDate?.ToString("yyyy/MM/dd") ?? "-")</td>
+                                <td class="text-end">
+                                    <div class="d-inline-flex gap-1">
+                                        <a asp-action="Edit" asp-route-id="@document.Id" class="btn btn-sm btn-outline-primary d-inline-flex align-items-center" title="تعديل">
+                                            تعديل
+                                        </a>
+                                        <a asp-action="Print" asp-route-id="@document.Id" target="_blank" class="btn btn-sm btn-outline-success d-inline-flex align-items-center" title="طباعة">
+                                            طباعة
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-outline-danger d-inline-flex align-items-center" title="حذف" onclick="confirmDelete(@document.Id)">
+                                            حذف
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5 text-muted">لا توجد مستندات محفوظة</div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    function onSortChange(val) {
+        const url = new URL(window.location);
+        url.searchParams.set('sortBy', val);
+        window.location.href = url.toString();
+    }
+    function confirmDelete(id) {
+        if (confirm('هل تريد حذف هذا المستند؟')) {
+            document.getElementById('deleteId').value = id;
+            document.getElementById('deleteForm').submit();
+        }
+    }
+    function exportToCSV() {
+        // Get current search and sort parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const search = urlParams.get('search') || '';
+        const sortBy = urlParams.get('sortBy') || 'date_desc';
+        
+        // Build export URL with current filters
+        const exportUrl = `/FinancialDocuments/Export?search=${encodeURIComponent(search)}&sortBy=${encodeURIComponent(sortBy)}`;
+        
+        // Create a temporary link and trigger download
+        const link = document.createElement('a');
+        link.href = exportUrl;
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+</script>
+
+

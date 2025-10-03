@@ -1,0 +1,182 @@
+@model FinancialDocumentForm.Models.FinancialDocument
+@{
+    var readOnly = (bool?)ViewData["ReadOnly"] ?? false;
+}
+
+<div class="document-container">
+    <div class="document-header">
+        <div class="bismillah">بسم الله الرحمن الرحيم</div>
+        <div class="republic">جمهورية السودان</div>
+        <div class="state">ولاية الجزيرة</div>
+        <div class="government">أمانة الحكومة</div>
+        <div class="financial-affairs">الشئون المالية</div>
+    </div>
+
+    <div class="date-recipient-section">
+        <div class="date-section">
+            <span class="date-label">التاريخ :</span>
+            <input type="date" class="date-input" asp-for="CreatedDate" readonly="@(readOnly ? "readonly" : null)" />
+        </div>
+        <div class="recipient-section">
+            <span class="recipient-label">السيد/</span>
+            @if (readOnly)
+            {
+                <input type="text" class="recipient-dropdown" value="@Model.RecipientTitle" readonly />
+            }
+            else
+            {
+                <select class="recipient-dropdown" asp-for="RecipientTitle">
+                    <option value="">..............................</option>
+                    <option value="والي ولاية الجزيرة">والي ولاية الجزيرة</option>
+                    <option value="الأمين العام لولاية الجزيرة">الأمين العام لولاية الجزيرة</option>
+                    <option value="مدير عام أمانة الحكومة">مدير عام أمانة الحكومة</option>
+                    <option value="المدير المالي لأمانة الحكومة">المدير المالي لأمانة الحكومة</option>
+                    <option value="المراجع الداخلي لأمانة الحكومة">المراجع الداخلي لأمانة الحكومة</option>
+                    <option value="المدير التنفيذي للمؤسسة">المدير التنفيذي للمؤسسة</option>
+                    <option value="مدير عام المؤسسة">مدير عام المؤسسة</option>
+                    <option value="المدير المالي للمؤسسة">المدير المالي للمؤسسة</option>
+                    <option value="المراجع الداخلي للمؤسسة">المراجع الداخلي للمؤسسة</option>
+                    <option value="المدير التنفيذي للمؤسسة">المدير التنفيذي للمؤسسة</option>
+                </select>
+            }
+            <span asp-validation-for="RecipientTitle" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="salutation-section">
+        <div class="salutation">السلام عليكم ورحمة الله وبركاته</div>
+    </div>
+
+    <div class="approval-number-section">
+        <span class="approval-text">تصديق مالي رقم (</span>
+        <input type="text" class="approval-number-input" asp-for="FinancialApprovalNumber"
+            readonly="@(readOnly ? "readonly" : null)" />
+        <span class="approval-text">)</span>
+        <span asp-validation-for="FinancialApprovalNumber" class="text-danger"></span>
+    </div>
+
+    <div class="subject-section">
+        <span class="subject-label">الموضوع :</span>
+        <input type="text" class="subject-input" asp-for="Subject" readonly="@(readOnly ? "readonly" : null)" />
+        <span asp-validation-for="Subject" class="text-danger"></span>
+    </div>
+
+    <div class="document-content">
+        <div class="content-line">
+            <span class="content-text">- بالإشارة الي تصديق السيد</span>
+            <input type="text" class="content-input" asp-for="PersonName" readonly="@(readOnly ? "readonly" : null)" />
+            <span class="content-text">بخصوص الموضوع أعلاه بهذا قد</span>
+            <span asp-validation-for="PersonName" class="text-danger"></span>
+        </div>
+
+        <div class="content-line">
+            <span class="content-text">تصدق مالياً بمبلغ (</span>
+            <input type="number" class="content-input" asp-for="Amount" readonly="@(readOnly ? "readonly" : null)" />
+            <span class="content-text">) جنية فقط</span>
+            <input type="text" class="content-input amount-words" asp-for="SecondAmount"
+                readonly="@(readOnly ? "readonly" : null)" />
+            <span class="content-text">جنيه لأغير</span>
+            <span asp-validation-for="Amount" class="text-danger"></span>
+            <span asp-validation-for="SecondAmount" class="text-danger"></span>
+        </div>
+
+        <div class="content-line">
+            <span class="content-text">عباره عن الموضوع أعلاه باسم /</span>
+            <input type="text" class="content-input" asp-for="Name" readonly="@(readOnly ? "readonly" : null)" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="content-line">
+            <span class="content-text">رقم بنكك /</span>
+            <input type="text" class="content-input" asp-for="BankNumber" readonly="@(readOnly ? "readonly" : null)" />
+            <span class="content-text">الهاتف /</span>
+            <input type="text" class="content-input" asp-for="PhoneNumber" readonly="@(readOnly ? "readonly" : null)" />
+            <span class="content-text">باسم /</span>
+            <input type="text" class="content-input" asp-for="FinalName" readonly="@(readOnly ? "readonly" : null)" />
+            <span asp-validation-for="BankNumber" class="text-danger"></span>
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            <span asp-validation-for="FinalName" class="text-danger"></span>
+        </div>
+
+        <div class="content-line">
+            <span class="content-text">خصماً على</span>
+            <input type="text" class="content-input" asp-for="Account" readonly="@(readOnly ? "readonly" : null)" />
+            <span class="content-text">من موازنة العام المالي</span>
+            @if (readOnly)
+            {
+                <input type="text" class="content-input" value="@Model.FiscalYear" readonly />
+            }
+            else
+            {
+                <select class="content-input" asp-for="FiscalYear">
+                    <option value="">اختر السنة...</option>
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                    <option value="2028">2028</option>
+                    <option value="2029">2029</option>
+                    <option value="2030">2030</option>
+                </select>
+            }
+            <span class="content-text">م.</span>
+            <span asp-validation-for="Account" class="text-danger"></span>
+            <span asp-validation-for="FiscalYear" class="text-danger"></span>
+        </div>
+
+        <div class="thank-you-section">
+            <span class="thank-you">وشكرا...</span>
+        </div>
+    </div>
+
+    <div class="signature-section">
+        <div class="signature-left">
+            <div class="signature-label">
+                @if (readOnly)
+                {
+                    <select class="content-input" style="width: 200px; text-align:center;" disabled>
+                        <option>مفتش مالي</option>
+                        <option>مدير مالي</option>
+                        <option>المراجع الداخلي</option>
+                        <option>المدير التنفيذي</option>
+                    </select>
+                }
+                else
+                {
+                    <select class="content-input" style="width: 200px; text-align:center;">
+                        <option>مفتش مالي</option>
+                        <option>مدير مالي</option>
+                        <option>المراجع الداخلي</option>
+                        <option>المدير التنفيذي</option>
+                    </select>
+                }
+            </div>
+            <div class="signature-line"></div>
+
+        </div>
+        <div class="signature-right">
+            <div class="signature-label">
+                @if (readOnly)
+                {
+                    <select class="content-input" style="width: 200px; text-align:center;" disabled>
+                        <option>مدير مالي</option>
+                        <option>مفتش مالي</option>
+                        <option>المراجع الداخلي</option>
+                        <option>المدير التنفيذي</option>
+                    </select>
+                }
+                else
+                {
+                    <select class="content-input" style="width: 200px; text-align:center;">
+                        <option>مدير مالي</option>
+                        <option>مفتش مالي</option>
+                        <option>المراجع الداخلي</option>
+                        <option>المدير التنفيذي</option>
+                    </select>
+                }
+            </div>
+            <div class="signature-line"></div>
+
+        </div>
+    </div>
+</div>

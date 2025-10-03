@@ -1,0 +1,37 @@
+@model FinancialDocumentForm.Models.FinancialDocument
+@{
+    Layout = "~/Pages/Shared/_Layout.cshtml";
+    ViewData["Title"] = "طباعة المستند";
+}
+
+<div class="container py-4 bg-light">
+    <div class="bg-white rounded-3 shadow overflow-hidden">
+        <div class="px-4 py-3" style="background-image: linear-gradient(90deg,#2563eb,#4f46e5);">
+            <div class="d-flex align-items-center justify-content-between">
+                <h1 class="h4 fw-bold text-white m-0">@ViewData["Title"]</h1>
+                <div class="d-flex gap-2">
+                    <button type="button" onclick="window.print();"
+                        class="btn btn-outline-light d-inline-flex align-items-center">طباعة</button>
+                    <a href="@Url.Action("Index")" class="btn btn-light d-inline-flex align-items-center">المستندات
+                        المحفوظة</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 p-md-5">
+            @{
+                ViewData["ReadOnly"] = true;
+            }
+            @await Html.PartialAsync("_DocumentCore", Model)
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto print when opening
+        if (new URLSearchParams(window.location.search).get('autoprint') === '1') {
+            window.onload = function () { window.print(); };
+        }
+    </script>
+}
